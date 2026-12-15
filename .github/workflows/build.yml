@@ -8,6 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o *.zip
+      - run: |
+          sed -i 's/^import androidx.compose.runtime.\*$/import androidx.compose.runtime.*\nimport androidx.compose.runtime.saveable.rememberSaveable/' FFApexGamingPanel/app/src/main/java/com/ffapex/panel/AimScreen.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
